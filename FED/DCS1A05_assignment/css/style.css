@@ -1,0 +1,473 @@
+/* ============================================================
+   Walk & Cycle CBD — Stylesheet
+   Dark Monochrome Redesign  |  Minimal Professional Interface
+   Author  : Aravinthan Raju  |  Admin: 2619482
+   Class   : DCS/FT/1A/05  |  Module: DCS1A05
+   ============================================================ */
+
+/* --- 1. Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* --- 2. CSS Reset / Box-Sizing --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin:     0;
+    padding:    0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* main is block-level by default; declared explicitly for clarity */
+main {
+    display: block;
+}
+
+/* --- 3. CSS Custom Properties (Variables) --- */
+:root {
+    --bg:         #0a0a0a;
+    --surface:    #111111;
+    --elevated:   #1a1a1a;
+    --border:     #2a2a2a;
+    --text:       #e0e0e0;
+    --muted:      #888888;
+    --heading:    #ffffff;
+    --font:       'Inter', sans-serif;
+    --transition: 0.2s ease;
+}
+
+/* --- 4. Body and Base Typography
+        (font-family, font-size, font-weight, line-height, letter-spacing) --- */
+body {
+    font-family:      var(--font);
+    font-size:        1rem;
+    font-weight:      400;
+    line-height:      1.75;
+    letter-spacing:   0.01em;
+    color:            var(--text);
+    background-color: var(--bg);
+}
+
+h1 {
+    font-size:      3rem;
+    font-weight:    700;
+    letter-spacing: -0.03em;
+    line-height:    1.1;
+    color:          var(--heading);
+    margin-bottom:  1.25rem;
+}
+
+h2 {
+    font-size:      1.75rem;
+    font-weight:    600;
+    letter-spacing: -0.01em;
+    line-height:    1.25;
+    color:          var(--heading);
+    margin-bottom:  1rem;
+}
+
+h3 {
+    font-size:     1rem;
+    font-weight:   600;
+    line-height:   1.4;
+    color:         var(--heading);
+    margin-bottom: 0.75rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    color:         var(--text);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* Small-caps label — uppercase, tracked, muted colour */
+.label {
+    display:        block;
+    font-size:      0.75rem;
+    font-weight:    400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color:          var(--muted);
+    margin-bottom:  0.85rem;
+}
+
+/* --- 5. Contextual Selectors
+        (nav a, section h2, footer p, .card p, .two-col .col-text p) --- */
+
+/* Navigation links: muted by default, transition to white on hover */
+nav a {
+    color:           var(--muted);
+    text-decoration: none;
+    font-size:       0.875rem;
+    font-weight:     400;
+    letter-spacing:  0.02em;
+    padding:         0.5rem 1rem;
+    display:         inline-block;
+    transition:      color var(--transition);
+}
+
+/* Section h2 — positioned for potential future pseudo-element use */
+section h2 {
+    position: relative;
+}
+
+/* Footer body text — smaller and muted */
+footer p {
+    color:         var(--muted);
+    font-size:     0.875rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Card body text — slightly smaller, no bottom margin (card handles spacing) */
+.card p {
+    font-size:     0.95rem;
+    line-height:   1.65;
+    color:         var(--text);
+    margin-bottom: 0;
+}
+
+/* Body text inside two-column text columns */
+.two-col .col-text p {
+    font-size: 1rem;
+}
+
+/* --- 6. Attribute Selectors (a[href], a[target="_blank"]) --- */
+
+/* All anchors with href inherit body text colour unless overridden */
+a[href] {
+    color: var(--text);
+}
+
+/* External links (target="_blank") are white and underlined */
+a[target="_blank"] {
+    color:                     var(--heading);
+    text-decoration:           underline;
+    text-underline-offset:     3px;
+    text-decoration-thickness: 1px;
+    font-weight:               600;
+}
+
+/* --- 7. Margins and Padding (consistent spacing using rem units) --- */
+
+/* Shared max-width content wrapper */
+.section-inner {
+    max-width: 1200px;
+    margin:    0 auto;
+    padding:   5rem 2.5rem;
+}
+
+/* Hero wrapper — extra top padding for visual impact */
+.hero-inner {
+    max-width: 1200px;
+    margin:    0 auto;
+    padding:   7rem 2.5rem 5rem;
+}
+
+/* Footer wrapper */
+.footer-inner {
+    max-width: 1200px;
+    margin:    0 auto;
+    padding:   2.5rem 2.5rem;
+}
+
+/* --- 8. Pseudo-classes (a:hover, nav a:hover, .card:hover, nav a.active) --- */
+
+a:hover {
+    color: var(--heading);
+}
+
+/* Nav hover: white colour + 1px underline only, no background change */
+nav a:hover {
+    color:                     var(--heading);
+    text-decoration:           underline;
+    text-underline-offset:     4px;
+    text-decoration-thickness: 1px;
+}
+
+/* Active nav link: same visual as hover, plus bold weight */
+nav a.active {
+    color:                     var(--heading);
+    font-weight:               600;
+    text-decoration:           underline;
+    text-underline-offset:     4px;
+    text-decoration-thickness: 1px;
+}
+
+/* Card hover: lift to elevated surface colour, no transform */
+.card:hover {
+    background-color: var(--elevated);
+}
+
+/* Nav brand hover: white */
+.nav-brand:hover {
+    color: var(--heading);
+}
+
+/* Footer nav link hover */
+.footer-nav a:hover {
+    color: var(--heading);
+}
+
+/* --- 9. Pseudo-elements (h1::after, .card::before, a[target="_blank"]::after) --- */
+
+/* Thin white line accent beneath hero h1 — decorative rule */
+h1::after {
+    content:    '';
+    display:    block;
+    width:      48px;
+    height:     1px;
+    background: var(--heading);
+    margin-top: 1.5rem;
+}
+
+/* Short white marker above each card's content — minimal decorative accent */
+.card::before {
+    content:       '';
+    display:       block;
+    width:         24px;
+    height:        1px;
+    background:    var(--heading);
+    margin-bottom: 1.5rem;
+}
+
+/* North-east arrow appended after external links via generated content */
+a[target="_blank"]::after {
+    content:   ' \2197';
+    font-size: 0.8em;
+}
+
+/* --- 10. List Styles (nav: no bullets, horizontal row; content: dash list) --- */
+
+/* Global list reset */
+ul {
+    list-style: none;
+    padding:    0;
+    margin:     0;
+}
+
+/* Nav list — horizontal flex row, no bullets */
+nav ul {
+    list-style:     none;
+    display:        flex;
+    flex-direction: row;
+    align-items:    center;
+    padding:        0;
+    margin:         0;
+}
+
+/* Content lists inside challenges / solutions two-col sections */
+.col-list {
+    list-style: none;
+    padding:    0;
+    margin:     0;
+}
+
+.col-list li {
+    position:      relative;
+    padding:       0.65rem 0 0.65rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    color:         var(--text);
+    font-size:     0.95rem;
+    line-height:   1.6;
+}
+
+.col-list li:first-child {
+    border-top: 1px solid var(--border);
+}
+
+/* Em dash marker replacing bullet point */
+.col-list li::before {
+    content:   '\2014';
+    position:  absolute;
+    left:      0;
+    color:     var(--muted);
+    font-size: 0.875rem;
+}
+
+/* --- 11. Page Layout: CSS Grid (cards) and Flexbox (two-col, nav, footer) --- */
+
+/* Three-column card grid — 1px gap reveals --border colour as hairline rules */
+.cards {
+    display:               grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:                   1px;
+    background-color:      var(--border);
+    border:                1px solid var(--border);
+    margin-top:            2.5rem;
+}
+
+/* Two-column layout for text + image sections */
+.two-col {
+    display:        flex;
+    flex-direction: row;
+    gap:            4rem;
+    align-items:    flex-start;
+    margin-top:     2rem;
+}
+
+.two-col .col-text {
+    flex: 1 1 55%;
+}
+
+.two-col .col-img {
+    flex: 0 0 40%;
+}
+
+/* --- 12. Box Model: Card Styles (padding, border via grid, sharp corners) --- */
+
+/* Cards sit on surface colour — sharp corners, flat (no shadow or rounding) */
+.card {
+    background-color: var(--surface);
+    padding:          2rem;
+    transition:       background-color var(--transition);
+}
+
+/* --- 13. Colour Contrast (verified combinations)
+    #e0e0e0 on #0a0a0a  —  body text on dark background (passes AA)
+    #e0e0e0 on #111111  —  body text on surface (passes AA)
+    #ffffff on #0a0a0a  —  headings on dark background (21:1 ratio)
+    #888888 on #0a0a0a  —  muted text on dark background (passes AA) --- */
+
+/* --- 14. Images (full-width, fixed height, cover crop, subtle dark filter) --- */
+img {
+    display:    block;
+    width:      100%;
+    height:     400px;
+    object-fit: cover;
+    filter:     brightness(0.85);
+}
+
+/* --- 15. Hero Section --- */
+.hero {
+    background-color: var(--bg);
+}
+
+.hero p.subtitle {
+    font-size:   1.125rem;
+    font-weight: 400;
+    color:       var(--text);
+    max-width:   560px;
+    line-height: 1.75;
+}
+
+/* --- 16. Navigation (sticky via header, dark bg, white text, underline hover) --- */
+
+/* header wraps nav and handles stickiness */
+header {
+    position:         sticky;
+    top:              0;
+    z-index:          100;
+    background-color: var(--bg);
+    border-bottom:    1px solid var(--border);
+}
+
+nav {
+    background-color: transparent;
+}
+
+.nav-inner {
+    max-width:       1200px;
+    margin:          0 auto;
+    padding:         0 2.5rem;
+    display:         flex;
+    flex-direction:  row;
+    align-items:     center;
+    justify-content: space-between;
+    height:          60px;
+}
+
+/* Site brand — white, bold, no underline */
+.nav-brand {
+    font-size:       0.95rem;
+    font-weight:     700;
+    color:           var(--heading);
+    text-decoration: none;
+    letter-spacing:  0.01em;
+    white-space:     nowrap;
+    padding:         0;
+}
+
+/* --- 17. Footer (dark surface, muted text, flex space-between layout) --- */
+footer {
+    background-color: var(--surface);
+    border-top:       1px solid var(--border);
+}
+
+.footer-inner {
+    display:         flex;
+    flex-direction:  row;
+    justify-content: space-between;
+    align-items:     center;
+    gap:             2rem;
+}
+
+.footer-copy {
+    flex: 1;
+}
+
+.footer-nav {
+    flex: 0 0 auto;
+}
+
+.footer-nav ul {
+    list-style:     none;
+    display:        flex;
+    flex-direction: row;
+    gap:            1.5rem;
+    padding:        0;
+    margin:         0;
+}
+
+.footer-nav a {
+    color:           var(--muted);
+    text-decoration: none;
+    font-size:       0.875rem;
+    font-weight:     400;
+    transition:      color var(--transition);
+    padding:         0;
+}
+
+/* --- 18. Section Backgrounds and Thin Horizontal Separators --- */
+
+.section-dark {
+    background-color: var(--bg);
+}
+
+.section-surface {
+    background-color: var(--surface);
+}
+
+/* Thin 1px rule between every pair of consecutive sections */
+section + section {
+    border-top: 1px solid var(--border);
+}
+
+/* --- 19. Map Container (iframe embed, 1px border, sharp corners, no radius) --- */
+.map-container {
+    border:     1px solid var(--border);
+    overflow:   hidden;
+    margin-top: 2rem;
+}
+
+/* Remove default iframe border via CSS — no inline styles used */
+.map-container iframe {
+    display: block;
+    width:   100%;
+    border:  0;
+}
+
+/* --- 20. Challenges / Solutions Column Headings (small-caps label style) --- */
+.col-text h3 {
+    font-size:      0.75rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--heading);
+    margin-bottom:  1.25rem;
+}

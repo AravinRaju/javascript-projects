@@ -1,2 +1,15 @@
 node_modules/
 .DS_Store
+
+# Local tooling and environments
+.claude/
+.impeccable/
+.venv/
+cmd/
+
+# Separate git repositories - not part of this project
+repos/
+Hackathon/
+
+# Unsorted personal dump from Downloads
+projects/from-downloads/
