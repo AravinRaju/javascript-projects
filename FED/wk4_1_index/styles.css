@@ -1,0 +1,18 @@
+h2 {
+    color: darkorange;
+    border-bottom: 2px solid darkorange;
+}
+
+a {
+    color: purple;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    border: 3px solid #ccc;
+    border-radius: 8px;
+}

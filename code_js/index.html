@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 24px;
+}
+
+#play-button {
+    align-items: center;
+    background: #16a34a;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.413);
+    cursor: pointer;
+    display: flex;
+    height: 44px;
+    justify-content: center;
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    width: 44px;
+}
+
+#play-button:hover {
+    background: #15803d;
+}
+
+#play-button::before {
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid white;
+    border-top: 10px solid transparent;
+    content: "";
+    margin-left: 4px;
+}
+</style>
+</head>
+<body>
+<button id="play-button" aria-label="Play" title="Play"></button>
+
+<input id="text" >
+
+<h1 id="title">Hello</h1>
+<button id="button">Click me bro</button>
+
+<script src="script.js"></script>
+
+</body>
+</html> 
